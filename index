@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>علي الفحم | مطعم المشويات</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-fire"></i>
+        علي الفحم
+    </div>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">المنيو</a>
+        <a href="#offers">العروض</a>
+        <a href="#gallery">معرض الصور</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <button class="cart-btn" onclick="showCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        السلة
+        <span id="cart-count">0</span>
+    </button>
+</header>
+
+
+<!-- Slider -->
+
+<section class="slider" id="home">
+
+    <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=85" alt="مشويات">
+
+        <div class="slide-content">
+            <span>أهلاً بيك في علي الفحم</span>
+            <h1>الطعم الأصلي يبدأ من الفحم</h1>
+            <p>أشهى المشويات وأجود المكونات في مكان واحد</p>
+            <a href="#menu">اكتشف المنيو</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=85" alt="لحوم مشوية">
+
+        <div class="slide-content">
+            <span>جودة وطعم مميز</span>
+            <h1>مشويات على أصولها</h1>
+            <p>تجربة مختلفة لعشاق المشويات</p>
+            <a href="#menu">اطلب الآن</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1600&q=85" alt="فراخ مشوية">
+
+        <div class="slide-content">
+            <span>اختار وجبتك المفضلة</span>
+            <h1>أجمل الأكلات عندنا</h1>
+            <p>الطعم اللي يخليك ترجع تاني</p>
+            <a href="#menu">شوف المنيو</a>
+        </div>
+    </div>
+
+    <button class="slider-arrow prev" onclick="changeSlide(-1)">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <button class="slider-arrow next" onclick="changeSlide(1)">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="dots">
+        <span class="dot active-dot" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+
+</section>
+
+
+<!-- Features -->
+
+<section class="features">
+
+    <div class="feature">
+        <i class="fa-solid fa-fire"></i>
+        <h3>شوي على الفحم</h3>
+        <p>طعم مميز في كل وجبة</p>
+    </div>
+
+    <div class="feature">
+        <i class="fa-solid fa-star"></i>
+        <h3>جودة ممتازة</h3>
+        <p>اهتمام بأدق التفاصيل</p>
+    </div>
+
+    <div class="feature">
+        <i class="fa-solid fa-motorcycle"></i>
+        <h3>توصيل سريع</h3>
+        <p>طلبك لحد باب البيت</p>
+    </div>
+
+    <div class="feature">
+        <i class="fa-solid fa-utensils"></i>
+        <h3>وجبات متنوعة</h3>
+        <p>اختيارات تناسب الجميع</p>
+    </div>
+
+</section>
+
+
+<!-- Menu -->
+
+<section class="menu-section" id="menu">
+
+    <h2 class="section-title">قائمة الطعام</h2>
+    <p class="section-desc">اختار وجبتك المفضلة من علي الفحم</p>
+
+    <div class="menu-container">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="مشويات مشكلة">
+            <h3>مشويات مشكلة</h3>
+            <p>كباب وكفتة وقطع لحم مشوية</p>
+            <h4>250 جنيه</h4>
+            <button onclick="addToCart('مشويات مشكلة',250)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=700" alt="فراخ مشوية">
+            <h3>فراخ مشوية</h3>
+            <p>فراخ متبلة على الفحم</p>
+            <h4>220 جنيه</h4>
+            <button onclick="addToCart('فراخ مشوية',220)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=700" alt="كباب">
+            <h3>كباب مشوي</h3>
+            <p>قطع لحم بتتبيلة خاصة</p>
+            <h4>280 جنيه</h4>
+            <button onclick="addToCart('كباب مشوي',280)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=700" alt="كفتة">
+            <h3>كفتة مشوية</h3>
+            <p>كفتة طازجة على الفحم</p>
+            <h4>180 جنيه</h4>
+            <button onclick="addToCart('كفتة مشوية',180)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="برجر">
+            <h3>برجر الفحم</h3>
+            <p>برجر لحم بالجبنة والصوص</p>
+            <h4>130 جنيه</h4>
+            <button onclick="addToCart('برجر الفحم',130)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="بيتزا">
+            <h3>بيتزا خاصة</h3>
+            <p>بيتزا بالجبنة والإضافات</p>
+            <h4>160 جنيه</h4>
+            <button onclick="addToCart('بيتزا خاصة',160)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700" alt="سلطة">
+            <h3>سلطة خضراء</h3>
+            <p>خضروات طازجة</p>
+            <h4>45 جنيه</h4>
+            <button onclick="addToCart('سلطة خضراء',45)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="مقبلات">
+            <h3>مقبلات</h3>
+            <p>تشكيلة مقبلات مميزة</p>
+            <h4>65 جنيه</h4>
+            <button onclick="addToCart('مقبلات',65)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700" alt="ساندوتش">
+            <h3>ساندوتش برجر</h3>
+            <p>برجر بصوص خاص</p>
+            <h4>110 جنيه</h4>
+            <button onclick="addToCart('ساندوتش برجر',110)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=700" alt="طبق صحي">
+            <h3>طبق صحي</h3>
+            <p>خضروات ومكونات طازجة</p>
+            <h4>90 جنيه</h4>
+            <button onclick="addToCart('طبق صحي',90)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700" alt="حلويات">
+            <h3>حلويات</h3>
+            <p>حلوى مميزة بعد الأكل</p>
+            <h4>70 جنيه</h4>
+            <button onclick="addToCart('حلويات',70)">أضف للسلة</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="مشروبات">
+            <h3>مشروبات</h3>
+            <p>مشروبات منعشة</p>
+            <h4>35 جنيه</h4>
+            <button onclick="addToCart('مشروبات',35)">أضف للسلة</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Offers -->
+
+<section class="offers" id="offers">
+
+    <h2 class="section-title">
+        <i class="fa-solid fa-fire"></i>
+        عروض علي الفحم
+    </h2>
+
+    <div class="offer-container">
+
+        <div class="offer-card">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700" alt="عرض العائلة">
+            <h3>عرض العائلة</h3>
+            <p>مشويات مشكلة + أرز + سلطات</p>
+            <h2>450 جنيه</h2>
+            <button onclick="addToCart('عرض العائلة',450)">اطلب العرض</button>
+        </div>
+
+        <div class="offer-card">
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=700" alt="عرض الفراخ">
+            <h3>عرض الفراخ</h3>
+            <p>فراخ مشوية + بطاطس + أرز</p>
+            <h2>300 جنيه</h2>
+            <button onclick="addToCart('عرض الفراخ',300)">اطلب العرض</button>
+        </div>
+
+        <div class="offer-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="عرض البرجر">
+            <h3>عرض البرجر</h3>
+            <p>برجر + بطاطس + مشروب</p>
+            <h2>180 جنيه</h2>
+            <button onclick="addToCart('عرض البرجر',180)">اطلب العرض</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Gallery -->
+
+<section class="gallery" id="gallery">
+
+    <h2 class="section-title">معرض صور علي الفحم</h2>
+    <p class="section-desc">عيش أجواء الطعم الأصلي</p>
+
+    <div class="gallery-container">
+
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" alt="مشويات">
+
+        <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800" alt="لحوم">
+
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800" alt="مطعم">
+
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="ديكور المطعم">
+
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800" alt="جلسات المطعم">
+
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b6?w=800" alt="طعام">
+
+    </div>
+
+</section>
+
+
+<!-- About -->
+
+<section class="about" id="about">
+
+    <h2 class="section-title">عن مطعم علي الفحم</h2>
+
+    <p>
+        في علي الفحم بنقدم تجربة مميزة لعشاق المشويات.
+        بنهتم بجودة الطعام والطعم والخدمة،
+        وهدفنا إن كل وجبة تكون تجربة تستحق التكرار.
+    </p>
+
+</section>
+
+
+<!-- Reviews -->
+
+<section class="reviews">
+
+    <h2 class="section-title">آراء عملائنا</h2>
+
+    <div class="review-container">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <h3>أحمد</h3>
+            <p>الأكل جميل والطعم ممتاز.</p>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <h3>محمد</h3>
+            <p>المشويات ممتازة والخدمة كويسة.</p>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <h3>عمر</h3>
+            <p>تجربة جميلة وإن شاء الله تتكرر.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contact Form -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">تواصل معنا</h2>
+
+    <p class="section-desc">
+        يسعدنا استقبال رسائلك واستفساراتك
+    </p>
+
+    <form id="contactForm" novalidate>
+
+        <div class="form-group">
+            <label for="name">الاسم بالكامل</label>
+            <input type="text" id="name" placeholder="اكتب اسمك">
+            <small class="error"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">رقم الموبايل</label>
+            <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+            <small class="error"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="example@gmail.com">
+            <small class="error"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="message">رسالتك</label>
+            <textarea id="message" placeholder="اكتب رسالتك هنا"></textarea>
+            <small class="error"></small>
+        </div>
+
+        <button type="submit">إرسال الرسالة</button>
+
+        <p id="successMessage"></p>
+
+    </form>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+    <h2><i class="fa-solid fa-fire"></i> علي الفحم</h2>
+
+    <p>الطعم الأصلي يبدأ من هنا</p>
+
+    <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <p>جميع الحقوق محفوظة © 2026</p>
+
+</footer>
+
+<div class="cart-modal" id="cart-modal">
+
+    <div class="cart-content">
+
+        <button class="close-btn" onclick="closeCart()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>
+            <i class="fa-solid fa-cart-shopping"></i>
+            سلة المشتريات
+        </h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="cart-total">الإجمالي: 0 جنيه</h3>
+
+        <button class="clear-btn" onclick="clearCart()">
+            إفراغ السلة
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="index.js"></script>
+
+</body>
+</html>
